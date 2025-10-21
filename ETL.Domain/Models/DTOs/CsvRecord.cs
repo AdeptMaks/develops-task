@@ -1,0 +1,27 @@
+using System.ComponentModel.DataAnnotations.Schema;
+using CsvHelper.Configuration.Attributes;
+
+namespace ETL.Domain.Models.DTOs;
+
+public class CsvRecord
+{
+
+    [Name("tpep_pickup_datetime")]
+    public string PickupDateTime { get; set; }
+    [Name("tpep_dropoff_datetime")]
+    public string DropoffDateTime { get; set; }
+    [Name("passenger_count")]
+    public string PassengerCount { get; set; }
+    [Name("trip_distance")]
+    public string TripDistance { get; set; }
+    [Name("store_and_fwd_flag")]
+    public string StoreAndFwdFlag { get; set; }
+    [Name("PULocationID")]
+    public string  PULocationID { get; set; }
+    [Name("DOLocationID")]
+    public string DOLocationID { get; set; }
+    [Name("fare_amount")]
+    public string FareAmount { get; set; }
+    [Name("tip_amount")]
+    public string TipAmount { get; set; }
+}

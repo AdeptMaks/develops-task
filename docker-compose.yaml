@@ -1,0 +1,28 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest 
+    container_name: mssql_server
+    environment:
+      ACCEPT_EULA: "Y" 
+      SA_PASSWORD: "Abc123456!" 
+    ports:
+      - "1433:1433" 
+
+  etl_app:
+    build: .
+    container_name: etl_app
+    depends_on:
+      - mssql
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=master;UserId=SA;Password=Abc123456!;TrustServerCertificate=True"
+    ports:
+      - "5000:8080" 
+
+
+  # redis:
+  #   image: redis:latest
+  #   container_name: etl_redis
+  #   ports:
+  #     - "6379:6379" 
+    
+      
